@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>纯粹作品集 · 极简展示</title>
+    <!-- Google Fonts & Font Awesome 6 (轻盈干净) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ---------- 重置 & 极简视觉，没有任何作者个人介绍内容 ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: #ffffff;
+            color: #1a1e24;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* 容器 — 干净留白 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* ---------- 导航仅保留作品入口，无作者身份暗示 ---------- */
+        .navbar {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            border-bottom: 1px solid #efefef;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* 导航标识仅为一个中性符号，不包含姓名/作者介绍 */
+        .logo {
+            font-weight: 500;
+            font-size: 1.2rem;
+            letter-spacing: -0.2px;
+            color: #2c2f36;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #3c3f48;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: #000;
+        }
+
+        /* Hero 极简处理：没有作者姓名、没有头衔、没有个人标语，仅保留视觉呼吸 */
+        .hero {
+            padding: 3rem 0 1.5rem 0;
+            text-align: center;
+        }
+
+        /* 仅仅一个细微装饰线，不带有任何介绍文案，完全去作者化 */
+        .hero-line {
+            width: 48px;
+            height: 2px;
+            background: #e0e3ea;
+            margin: 0 auto 0.5rem auto;
+        }
+
+        /* 筛选栏 - 干净无冗余 */
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            gap: 1.6rem;
+            margin: 2rem 0 2.8rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-chip {
+            background: transparent;
+            border: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 0.2rem 0;
+            cursor: pointer;
+            color: #6b6f7c;
+            font-family: inherit;
+            transition: all 0.2s;
+            border-bottom: 1.5px solid transparent;
+        }
+
+        .filter-chip.active {
+            color: #000;
+            border-bottom-color: #000;
+        }
+
+        .filter-chip:hover {
+            color: #1a1e24;
+        }
+
+        /* 作品网格 — 纯粹卡片区域 */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin: 1rem 0 4rem;
+        }
+
+        .portfolio-card {
+            background: #ffffff;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            cursor: pointer;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .card-image {
+            background-color: #f6f8fc;
+            aspect-ratio: 4 / 3;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            color: #2c2f36;
+            transition: background 0.2s;
+            margin-bottom: 1rem;
+        }
+
+        .portfolio-card:hover .card-image {
+            background-color: #edf2f9;
+        }
+
+        .card-info h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.3px;
+        }
+
+        .card-category {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #8d929e;
+            margin: 0.4rem 0 0.5rem 0;
+            display: block;
+        }
+
+        .card-desc {
+            font-size: 0.85rem;
+            color: #555a66;
+            line-height: 1.4;
+            margin-bottom: 0.9rem;
+        }
+
+        .card-links {
+            display: flex;
+            gap: 1.2rem;
+        }
+
+        .card-links a {
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #898e9c;
+            transition: color 0.2s;
+        }
+
+        .card-links a:hover {
+            color: #111;
+        }
+
+        /* 页脚极简：完全不包含作者信息，只有中性占位符 */
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            color: #b3b8c4;
+            padding: 2rem 0;
+            border-top: 1px solid #eff1f5;
+            margin-top: 1rem;
+        }
+
+        /* 响应式 */
+        @media (max-width: 720px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .nav-links {
+                gap: 1.2rem;
+            }
+            .filter-bar {
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <!-- 标识完全不包含姓名/作者相关，仅象征性符号 -->
+        <a href="#" class="logo">◉ 作品集</a>
+        <ul class="nav-links">
+            <li><a href="#work">作品</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main>
+    <div class="container">
+        <!-- Hero区域完全没有任何个人介绍、姓名、标语、作者信息，仅保留一条极简装饰线 -->
+        <div class="hero">
+            <div class="hero-line"></div>
+        </div>
+
+        <!-- 作品集核心部分（筛选+网格）无作者介绍 -->
+        <div id="work">
+            <div class="filter-bar">
+                <button class="filter-chip active" data-filter="all">全部作品</button>
+                <button class="filter-chip" data-filter="webapp">Web 应用</button>
+                <button class="filter-chip" data-filter="uiux">界面设计</button>
+                <button class="filter-chip" data-filter="creative">创意工坊</button>
+            </div>
+            <div class="portfolio-grid" id="portfolioGrid"></div>
+        </div>
+        <!-- 完全没有个人介绍、联系方式、关于作者的任何区块 -->
+    </div>
+</main>
+
+<footer>
+    <p>作品展示 · 纯粹视觉</p>
+</footer>
+
+<script>
+    // 作品数据 (仅涉及作品本身，没有任何作者相关内容)
+    const portfolioItems = [
+        {
+            id: 1,
+            title: "Nebula Dashboard",
+            category: "webapp",
+            categoryLabel: "Web 应用",
+            icon: "fas fa-chart-simple",
+            desc: "企业级数据面板，动态图表与深色模式，响应式架构。",
+            github: "#", demo: "#"
+        },
+        {
+            id: 2,
+            title: "Bloom 灵感社区",
+            category: "webapp",
+            categoryLabel: "Web 应用",
+            icon: "fas fa-feather-alt",
+            desc: "轻量化内容社区，沉浸式阅读流，Vue3 实现。",
+            github: "#", demo: "#"
+        },
+        {
+            id: 3,
+            title: "Finwise 记账",
+            category: "webapp",
+            categoryLabel: "Web 应用",
+            icon: "fas fa-coins",
+            desc: "PWA 理财助手，离线支持，交互优先。",
+            github: "#", demo: "#"
+        },
+        {
+            id: 4,
+            title: "Aurora 品牌站",
+            category: "uiux",
+            categoryLabel: "界面设计",
+            icon: "fas fa-palette",
+            desc: "极简企业官网，视差微动效，高转化落地页。",
+            github: "#", demo: "#"
+        },
+        {
+            id: 5,
+            title: "流体粒子实验",
+            category: "creative",
+            categoryLabel: "创意工坊",
+            icon: "fas fa-circle-nodes",
+            desc: "Three.js 互动艺术，生成式视觉探索。",
+            github: "#", demo: "#"
+        },
+        {
+            id: 6,
+            title: "Eco 可视化",
+            category: "uiux",
+            categoryLabel: "界面设计",
+            icon: "fas fa-leaf",
+            desc: "碳足迹数据叙事，抽象图形与清晰排版。",
+            github: "#", demo: "#"
+        },
+        {
+            id: 7,
+            title: "霓虹生成器",
+            category: "creative",
+            categoryLabel: "创意工坊",
+            icon: "fas fa-wand-magic",
+            desc: "实时参数化光效，WebGL 工具集。",
+            github: "#", demo: "#"
+        }
+    ];
+
+    const gridContainer = document.getElementById('portfolioGrid');
+    let activeFilter = 'all';
+
+    // 渲染作品卡片 (无作者水印)
+    function renderCards(filterVal) {
+        if (!gridContainer) return;
+        const filtered = filterVal === 'all' ? portfolioItems : portfolioItems.filter(item => item.category === filterVal);
+        if (filtered.length === 0) {
+            gridContainer.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:2rem 0; color:#9299a8;">暂无此类项目，敬请期待</div>`;
+            return;
+        }
+        const cardsHtml = filtered.map(item => `
+            <div class="portfolio-card" data-category="${item.category}">
+                <div class="card-image">
+                    <i class="${item.icon}" style="font-size:2rem;"></i>
+                </div>
+                <div class="card-info">
+                    <h3>${item.title}</h3>
+                    <span class="card-category">${item.categoryLabel}</span>
+                    <p class="card-desc">${item.desc}</p>
+                    <div class="card-links">
+                        <a href="${item.github}" target="_blank"><i class="fab fa-github"></i> 源码</a>
+                        <a href="${item.demo}" target="_blank">预览 →</a>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+        gridContainer.innerHTML = cardsHtml;
+    }
+
+    // 筛选逻辑
+    const filterChips = document.querySelectorAll('.filter-chip');
+    filterChips.forEach(chip => {
+        chip.addEventListener('click', function() {
+            filterChips.forEach(c => c.classList.remove('active'));
+            this.classList.add('active');
+            activeFilter = this.getAttribute('data-filter');
+            renderCards(activeFilter);
+        });
+    });
+    renderCards('all');
+
+    // 平滑滚动 (点击导航作品滚动到作品区域)
+    const workLink = document.querySelector('.nav-links a[href="#work"]');
+    if (workLink) {
+        workLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.getElementById('work');
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    }
+
+    // 点击Logo回顶 (无任何作者信息，仅UX)
+    const logo = document.querySelector('.logo');
+    if (logo) {
+        logo.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+
+    // 卡片交互轻提示 (仅控制台，无弹窗，无作者信息)
+    if (gridContainer) {
+        gridContainer.addEventListener('click', (e) => {
+            const card = e.target.closest('.portfolio-card');
+            if (card && !e.target.closest('.card-links')) {
+                const titleElem = card.querySelector('h3')?.innerText;
+                if (titleElem) console.log(`打开项目: ${titleElem}`);
+            }
+        });
+    }
+
+    console.log("纯作品集界面 | 已移除所有作者介绍、姓名、联系方式、个人标语");
+</script>
+</body>
+</html>
